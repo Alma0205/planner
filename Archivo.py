@@ -76,6 +76,30 @@ def ver_resumen():
     print("")
 
 
+def ver_ultimos_registros():
+    print("\n--- Ultimos registros ---")
+    if journal["pensamientos"]:
+        ultimo_pensamiento = journal["pensamientos"][-1]
+        print(
+            f"Pensamiento: {ultimo_pensamiento['texto']} "
+            f"({ultimo_pensamiento['fecha']})"
+        )
+    else:
+        print("Pensamiento: sin registros.")
+
+    if journal["gustos"]:
+        ultimo_gusto = journal["gustos"][-1]
+        print(f"Gusto: {ultimo_gusto['descripcion']} ({ultimo_gusto['fecha']})")
+    else:
+        print("Gusto: sin registros.")
+
+    if journal["notas_bienestar"]:
+        print(f"Ultima nota de bienestar: {journal['notas_bienestar'][-1]}")
+    else:
+        print("Ultima nota de bienestar: sin registros.")
+    print("")
+
+
 def mostrar_menu():
     print("===== Journal y Planificador =====")
     print("1. Registrar Pensamiento")
@@ -83,7 +107,8 @@ def mostrar_menu():
     print("3. Registrar Nota de Bienestar")
     print("4. Ver Promedio de Bienestar")
     print("5. Ver Resumen del Journal")
-    print("6. Salir")
+    print("6. Ver Ultimos Registros")
+    print("7. Salir")
 
 
 def main():
@@ -93,7 +118,7 @@ def main():
         usuario = nombre
 
     opcion = ""
-    while opcion != "6":
+    while opcion != "7":
         mostrar_menu()
         opcion = input("Selecciona una opcion: ").strip()
 
@@ -108,6 +133,8 @@ def main():
         elif opcion == "5":
             ver_resumen()
         elif opcion == "6":
+            ver_ultimos_registros()
+        elif opcion == "7":
             print("Hasta luego.")
         else:
             print("Opcion invalida. Intenta de nuevo.\n")
