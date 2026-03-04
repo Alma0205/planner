@@ -18,6 +18,12 @@ Flujo recomendado:
 3. Abrir merge request hacia `develop`.
 4. Al cerrar sprint, hacer merge de `develop` hacia `main`.
 
+Comandos utiles para evidenciar el historial:
+```bash
+git log --oneline --graph --all
+git branch
+```
+
 ## 3) Configuracion del entorno
 ### Clonar
 ```bash
