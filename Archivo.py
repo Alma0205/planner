@@ -33,7 +33,7 @@ def registrar_gusto():
 
 
 def registrar_nota_bienestar():
-    entrada = input("Ingresa una nota de bienestar (1 a 5): ").strip()
+    entrada = input("¿Como te sientes hoy? (1 a 5): ").strip()
 
     if not entrada.isdigit():
         print("Entrada invalida. Debe ser un numero entero.\n")
